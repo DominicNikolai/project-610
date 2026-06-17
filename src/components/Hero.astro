@@ -1,0 +1,76 @@
+---
+import { baseUrl } from '@/utils/functions';
+const images = Array.from({ length: 12 }, (_, i) => baseUrl(`/assets/dock-${i + 20}.jpg`));
+---
+
+<div class="wrapper">
+  <ul class="toolbar">
+    {images.map((src) => (
+      <li class="toolbarItem">
+        <a class="toolbarLink" href="#!">
+          <img class="toolbarImg" src={src} alt="">
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<script>
+import gsap from 'gsap';
+
+const icons = document.querySelectorAll<HTMLElement>(".toolbarItem");
+const dock = document.querySelector<HTMLElement>(".toolbar");
+const firstIcon = icons[0];
+
+if (dock && firstIcon) {
+  const min = 48;
+  const max = 120;
+  const bound = min * Math.PI;
+
+  gsap.set(icons, {
+    transformOrigin: "50% -20%",
+    height: 40
+  });
+
+  gsap.set(dock, {
+    position: "relative",
+    height: 100
+  });
+
+  dock.addEventListener("mousemove", (event: MouseEvent) => {
+    const offset = dock.getBoundingClientRect().left + firstIcon.offsetLeft;
+    updateIcons(event.clientX - offset);
+  });
+
+  dock.addEventListener("mouseleave", () => {
+    gsap.to(icons, {
+      duration: 0.3,
+      scale: 1,
+      x: 0
+    });
+  });
+
+  function updateIcons(pointer: number) {
+    for (let i = 0; i < icons.length; i++) {
+      const icon = icons[i];
+      const distance = (i * min + min / 2) - pointer;
+      let x = 0;
+      let scale = 1;
+
+      if (-bound < distance && distance < bound) {
+        const rad = distance / min * 0.5;
+        scale = 1 + (max / min - 1) * Math.cos(rad);
+        x = 2 * (max - min) * Math.sin(rad);
+      } else {
+        x = (-bound < distance ? 2 : -2) * (max - min);
+      }
+
+      gsap.to(icon, {
+        duration: 0.3,
+        x: x,
+        scale: scale
+      });
+    }
+  }
+}
+</script>
