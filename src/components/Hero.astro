@@ -21,11 +21,9 @@ const images = Array.from({ length: 12 }, (_, i) =>
 
 <script>
   import gsap from 'gsap';
-
   const icons = document.querySelectorAll<HTMLElement>('.toolbarItem');
   const dock = document.querySelector<HTMLElement>('.toolbar');
   const firstIcon = icons[0];
-
   if (dock && firstIcon) {
     const min = 48;
     const max = 120;
