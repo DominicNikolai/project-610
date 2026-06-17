@@ -28,12 +28,10 @@ const images = Array.from({ length: 12 }, (_, i) =>
     const min = 48;
     const max = 120;
     const bound = min * Math.PI;
-
     gsap.set(icons, {
       transformOrigin: '50% -20%',
       height: 40
     });
-
     gsap.set(dock, {
       position: 'relative',
       height: 100
