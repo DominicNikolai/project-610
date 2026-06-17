@@ -36,12 +36,10 @@ const images = Array.from({ length: 12 }, (_, i) =>
       position: 'relative',
       height: 100
     });
-
     dock.addEventListener('mousemove', (event: MouseEvent) => {
       const offset = dock.getBoundingClientRect().left + firstIcon.offsetLeft;
       updateIcons(event.clientX - offset);
     });
-
     dock.addEventListener('mouseleave', () => {
       gsap.to(icons, {
         duration: 0.3,
